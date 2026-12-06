@@ -1,3 +1,4 @@
+// main.cpp — text menu that calls one task per option (team)
 #include <iostream>
 #include "timer.h"
 #include "trafficlight.h"
@@ -5,6 +6,7 @@
 #include "tasks.h"
 using namespace std;
 
+// Menu — print the options for the traffic-light controller
 void printMenu() {
     cout << endl << "--- Traffic Light Controller ---" << endl;
     cout << "1. Run light cycle" << endl;
@@ -18,6 +20,7 @@ void printMenu() {
     cout << "Enter choice: ";
 }
 
+// Menu — run the interactive controller until the user exits
 int main() {
     Timer timer;
     TrafficLight light;

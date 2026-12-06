@@ -1,7 +1,7 @@
+// timer.h — Timer class for light and walk durations (Neel)
 #ifndef TIMER_H
 #define TIMER_H
 
-// how long each light stays on (in seconds)
 class Timer {
 private:
     int greenTime;
@@ -12,19 +12,19 @@ private:
 public:
     Timer();
 
-    // these return false if the time isn't allowed
+    // setters return false if the time is not allowed
     bool setGreen(int seconds);
     bool setYellow(int seconds);
     bool setRed(int seconds);
     bool setWalk(int seconds);
 
-    int getGreen();
-    int getYellow();
-    int getRed();
-    int getWalk();
+    int getGreen() const;
+    int getYellow() const;
+    int getRed() const;
+    int getWalk() const;
 
     void resetDefaults();
-    void print();
+    void print() const;
 };
 
 #endif

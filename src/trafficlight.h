@@ -1,9 +1,9 @@
+// trafficlight.h — TrafficLight state machine (Rohan)
 #ifndef TRAFFICLIGHT_H
 #define TRAFFICLIGHT_H
 
 #include <string>
 #include "timer.h"
-using namespace std;
 
 enum LightState { RED, GREEN, YELLOW };
 
@@ -15,9 +15,9 @@ public:
     TrafficLight();
 
     void nextState();
-    LightState getState();
-    string stateName();
-    int currentDuration(Timer& timer);
+    LightState getState() const;
+    std::string stateName() const;
+    int currentDuration(const Timer& timer) const;
     void reset();
 };
 

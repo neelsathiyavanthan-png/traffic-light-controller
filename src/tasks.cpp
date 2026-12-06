@@ -1,10 +1,13 @@
+// tasks.cpp — menu task functions (Rohan, Lucas, Neel)
 #include <iostream>
+#include <limits>
 #include <string>
 #include "tasks.h"
 using namespace std;
 
 // Rohan's tasks
 
+// T1 — Rohan: print one full RED -> GREEN -> YELLOW cycle
 void runLightCycle(TrafficLight& light, Timer& timer) {
     for (int i = 0; i < 3; i++) {
         cout << light.stateName() << " for " << light.currentDuration(timer) << " sec" << endl;
@@ -13,12 +16,14 @@ void runLightCycle(TrafficLight& light, Timer& timer) {
     cout << "Back to RED" << endl;
 }
 
-void showCurrentState(TrafficLight& light) {
+// T2 — Rohan: print the current light color
+void showCurrentState(const TrafficLight& light) {
     cout << "Current light: " << light.stateName() << endl;
 }
 
 // Lucas's tasks
 
+// T3 — Lucas: press the pedestrian button (ignore duplicates while waiting)
 void pressPedestrianButton(PedestrianButton& button) {
     if (button.isPressed()) {
         cout << "Button already pressed. Waiting for walk (option 4)." << endl;
@@ -31,6 +36,7 @@ void pressPedestrianButton(PedestrianButton& button) {
     cout << "Total presses: " << button.getPressCount() << endl;
 }
 
+// T4 — Lucas: finish to RED safely, show WALK, then clear the button
 void runCycleWithPedestrian(TrafficLight& light, PedestrianButton& button, Timer& timer) {
     if (!button.isPressed()) {
         cout << "No walk request. Use option 3 to press the button first." << endl;
@@ -39,7 +45,6 @@ void runCycleWithPedestrian(TrafficLight& light, PedestrianButton& button, Timer
 
     cout << "Pedestrian waiting - finishing cycle to RED safely" << endl;
 
-    // Advance lights until RED so the walk is safe
     int steps = 0;
     while (light.getState() != RED && steps < 3) {
         cout << light.stateName() << " for " << light.currentDuration(timer) << " sec" << endl;
@@ -55,19 +60,27 @@ void runCycleWithPedestrian(TrafficLight& light, PedestrianButton& button, Timer
 
 // Neel's tasks
 
+// Menu helper — Neel: read an int; reject letters; ignore extras; exit on EOF
 int readNumber() {
     int num;
     cin >> num;
-    // if they type letters cin breaks, so clear it and ask again
+
     while (cin.fail()) {
+        if (cin.eof()) {
+            return 0;
+        }
         cin.clear();
-        cin.ignore(1000, '\n');
-        cout << "Enter a number: ";
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Enter a number: ";
         cin >> num;
     }
+
+    // drop leftover characters on the line (e.g. ".5" after typing 2.5)
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
     return num;
 }
 
+// T5 — Neel: let the user change green/yellow/red/walk times
 void changeTiming(Timer& timer) {
     cout << endl << "Current times:" << endl;
     timer.print();
@@ -79,6 +92,11 @@ void changeTiming(Timer& timer) {
     cout << "4. Walk" << endl;
     cout << "Choice: ";
     int choice = readNumber();
+
+    if (choice < 1 || choice > 4) {
+        cout << "Not a valid option" << endl;
+        return;
+    }
 
     cout << "New time (seconds): ";
     int seconds = readNumber();
@@ -97,9 +115,6 @@ void changeTiming(Timer& timer) {
         case 4:
             ok = timer.setWalk(seconds);
             break;
-        default:
-            cout << "Not a valid option" << endl;
-            return;
     }
 
     if (ok) {
@@ -110,6 +125,7 @@ void changeTiming(Timer& timer) {
     }
 }
 
+// T6 helper — Neel: print PASS/FAIL for one check
 void check(string name, bool result, int& passed, int& total) {
     total++;
     if (result) {
@@ -120,10 +136,12 @@ void check(string name, bool result, int& passed, int& total) {
     }
 }
 
+// T6 — Neel: run edge-case checks on Timer and PedestrianButton
 void runEdgeCaseTests() {
     int passed = 0;
     int total = 0;
     Timer t;
+    PedestrianButton b;
 
     cout << endl << "Testing timer edge cases" << endl;
 
@@ -135,20 +153,28 @@ void runEdgeCaseTests() {
     check("60 sec works", t.setGreen(60) == true, passed, total);
     check("walk longer than red is rejected", t.setWalk(t.getRed() + 1) == false, passed, total);
     check("walk same as red works", t.setWalk(t.getRed()) == true, passed, total);
+    check("red shorter than walk is rejected", t.setRed(t.getWalk() - 1) == false, passed, total);
 
-    // green should still be 60 since 0 isn't allowed
     t.setGreen(0);
     check("bad value doesn't change green", t.getGreen() == 60, passed, total);
 
     t.resetDefaults();
     check("reset sets green back to 5", t.getGreen() == 5, passed, total);
 
+    b.press();
+    b.press();
+    check("second press while waiting is ignored", b.getPressCount() == 1, passed, total);
+
+    b.reset();
+    check("reset clears the press count", b.getPressCount() == 0 && !b.isPressed(), passed, total);
+
     cout << passed << " out of " << total << " passed" << endl;
 }
 
+// T7 — Neel: reset timer, light, and pedestrian button
 void resetSystem(Timer& timer, TrafficLight& light, PedestrianButton& button) {
     timer.resetDefaults();
     light.reset();
-    button.clear();
+    button.reset();
     cout << "Everything reset back to default" << endl;
 }

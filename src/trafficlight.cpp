@@ -1,12 +1,12 @@
-#include <iostream>
+// trafficlight.cpp — TrafficLight methods (Rohan)
 #include "trafficlight.h"
-using namespace std;
 
+// T1 — Rohan: start the light on RED
 TrafficLight::TrafficLight() {
     state = RED;
 }
 
-// red -> green -> yellow -> red
+// T1 — Rohan: advance RED -> GREEN -> YELLOW -> RED
 void TrafficLight::nextState() {
     switch (state) {
         case RED:
@@ -21,11 +21,13 @@ void TrafficLight::nextState() {
     }
 }
 
-LightState TrafficLight::getState() {
+// T2 — Rohan: return the current light state
+LightState TrafficLight::getState() const {
     return state;
 }
 
-string TrafficLight::stateName() {
+// T2 — Rohan: return the current state as a string
+std::string TrafficLight::stateName() const {
     switch (state) {
         case RED:
             return "RED";
@@ -38,8 +40,8 @@ string TrafficLight::stateName() {
     }
 }
 
-// return the right time for the current light
-int TrafficLight::currentDuration(Timer& timer) {
+// T1 — Rohan: return how long the current light should last
+int TrafficLight::currentDuration(const Timer& timer) const {
     switch (state) {
         case RED:
             return timer.getRed();
@@ -52,6 +54,7 @@ int TrafficLight::currentDuration(Timer& timer) {
     }
 }
 
+// T7 — Rohan: put the light back on RED
 void TrafficLight::reset() {
     state = RED;
 }

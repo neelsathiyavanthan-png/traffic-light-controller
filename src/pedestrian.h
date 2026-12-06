@@ -1,3 +1,4 @@
+// pedestrian.h — PedestrianButton class (Lucas)
 #ifndef PEDESTRIAN_H
 #define PEDESTRIAN_H
 
@@ -10,9 +11,10 @@ public:
     PedestrianButton();
 
     void press();
-    bool isPressed();
-    int getPressCount();
+    bool isPressed() const;
+    int getPressCount() const;
     void clear();
+    void reset();
 };
 
 #endif

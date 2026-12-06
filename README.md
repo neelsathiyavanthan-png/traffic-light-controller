@@ -3,25 +3,43 @@
 EECE 2140 project. A C++ program that uses states and timers to control vehicle and pedestrian traffic signals.
 
 ## Team
-- Lucas Alves Peralta
+- Lucas Alves Peralta (Iteration 4 Project Leader)
 - Neel
 - Rohan
 
 ## How to compile and run
 From the main folder of the repo:
 ```
-g++ src/*.cpp -o traffic
+g++ -std=c++17 -Wall -Wextra src/*.cpp -o traffic
 ./traffic
 ```
 Then pick an option from the menu. Enter `0` to exit.
 
-## Folders
-- `src/` - C++ source code
-- `docs/` - Iteration 3 design PDF, Excel plan, and earlier project plan PDF
+### Short example
+```
+Enter choice: 2
+Current light: RED
+Enter choice: 3
+Pedestrian button pressed. Walk requested.
+Total presses: 1
+Enter choice: 4
+Pedestrian waiting - finishing cycle to RED safely
+RED for 5 sec
+WALK signal ON for 4 sec
+Walk done. Pedestrian button cleared.
+Enter choice: 0
+Bye
+```
 
-## Docs (Iteration 3)
-- `docs/Iteration3_Design_Report.pdf` — design, class diagram, task table
-- `docs/Iteration3_Project_Plan.xlsx` — task table, revised timeline, contributions
+## Folders
+- `src/` — C++ source code (one `.h`/`.cpp` pair per class, plus `tasks` and `main`)
+- `docs/` — project reports and Excel plans
+
+## Docs
+- `docs/Iteration_4_Report.pdf` — Iteration 4 report (task table, tests, sample output)
+- `docs/Iteration4_Project_Plan.xlsx` — Iteration 4 Excel plan (tasks, tests, contributions)
+- `docs/Iteration3_Design_Report.pdf` — Iteration 3 design report
+- `docs/Iteration3_Project_Plan.xlsx` — Iteration 3 Excel plan
 - `docs/Project_Plan_Traffic_Light_Controller.pdf` — original project plan
 
 ## Menu and tasks
@@ -42,7 +60,7 @@ Each menu option runs exactly one task function.
 |---|---|---|---|
 | `Timer` | greenTime, yellowTime, redTime, walkTime | setGreen, setYellow, setRed, setWalk, get..., resetDefaults, print | `timer.h/.cpp` |
 | `TrafficLight` | state (RED/GREEN/YELLOW) | nextState, getState, stateName, currentDuration(timer), reset | `trafficlight.h/.cpp` |
-| `PedestrianButton` | pressed, pressCount | press, isPressed, getPressCount, clear | `pedestrian.h/.cpp` |
+| `PedestrianButton` | pressed, pressCount | press, isPressed, getPressCount, clear, reset | `pedestrian.h/.cpp` |
 
 ## Class diagram
 ```
@@ -64,13 +82,15 @@ Each menu option runs exactly one task function.
 |--------------|  | redTime       |  |------------------|
 | nextState()  |  | walkTime      |  | press()          |
 | stateName()  |  |---------------|  | isPressed()      |
-| reset()      |  | setGreen() .. |  | clear()          |
+| reset()      |  | setGreen() .. |  | clear() / reset()|
 +--------------+  | print()       |  +------------------+
                   +---------------+
 TrafficLight asks Timer how long each light lasts (currentDuration).
 ```
 
-## Rules for the team
-- Only edit your own task functions and your own class files.
-- Commit often with clear messages, e.g. `T1: implement nextState for RED to GREEN`.
-- Make sure `g++ src/*.cpp -o traffic` still compiles before you push.
+## Bugs fixed in Iteration 4
+Tracked as GitHub Issues #3–#6 (all closed):
+- Red time cannot be set shorter than walk
+- Reset clears the pedestrian press count (`PedestrianButton::reset`)
+- Typing `2.5` no longer triggers an extra error prompt
+- End of input exits cleanly instead of looping forever

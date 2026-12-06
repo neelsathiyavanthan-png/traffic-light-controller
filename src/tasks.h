@@ -1,3 +1,4 @@
+// tasks.h — one function per menu task (team)
 #ifndef TASKS_H
 #define TASKS_H
 
@@ -9,7 +10,7 @@ int readNumber();
 
 // Rohan
 void runLightCycle(TrafficLight& light, Timer& timer);
-void showCurrentState(TrafficLight& light);
+void showCurrentState(const TrafficLight& light);
 
 // Lucas
 void pressPedestrianButton(PedestrianButton& button);
